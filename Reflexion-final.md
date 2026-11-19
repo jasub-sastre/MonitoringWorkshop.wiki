@@ -12,5 +12,7 @@ Con el percentil 95 podemos verificar si aproximadamente el 95 % de las peticion
 
 3. **Respuestas 404 y 409.** 
 Los errores HTTP 404 y 409 o similares no cuentan para la alerta de tasa de errores porque estos están enfocados hacia errores de parte del cliente. Por ejemplo, el 404 es cuando se busca algo que no existe. El 409 significa que la petición entra en conflicto con el estado actual del recurso. Sin embargo, lo que buscamos para este taller era respuestas esperadas de nuestros servidores como tal, monitorear eso. Entonces queríamos monitorear que nuestro servicio (servidores) estuviera funcionando bien
-4. **Propagación del contexto.** Construir el cliente con `RestClient.create()` omite la configuración de observabilidad que aporta el builder inyectado. Sin ese contexto HTTP, los spans de inventario se registrarían en otra traza.
-5. **Entrega 3.** Podemos instrumentar los servicios del proyecto, medir latencia p95, tasa de error y throughput, y versionar un tablero que muestre los objetivos de nivel de servicio y sus umbrales. Los logs centralizados con búsqueda son la otra vía de bonificación.
+4. ¿Qué pasaría con las trazas si InventarioClienteHttp usara RestClient.create()
+Se rompería la traza
+5. **Entrega 3.** 
+
